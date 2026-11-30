@@ -1,0 +1,45 @@
+Total: 6.4 / 7
+
+AI DISCLOSURE
+I used an AI tool (Claude) to help turn my spoken and typed notes into more detailed written feedback. I did not upload your project, your code, or any part of your app into an LLM. The AI only expanded and clarified my own comments so I could return faster and more detailed feedback. The marks and the judgments behind them are mine.
+
+
+RUBRIC BREAKDOWN
+
+Deployment & Accessibility (1 / 1)
+
+Interactive Plots (2.5 / 2.5)
+
+Filtering & Display Controls (1.5 / 1.5)
+
+Interpretation of Results (0.65 / 1)
+- Interpretations accompany the key outputs and are understandable: 0.25 / 0.6
+- Axes, legends and interpretations use readable variable names: 0.4 / 0.4
+Comment: Too many unneeded or unclear statements, and the model interpretation does not focus on the relevant variables. See comments 2 to 4.
+
+Organization & Usability (0.75 / 1)
+- Logically organized and easy to navigate: 0.4 / 0.5
+- Plots properly labelled and the app is polished: 0.35 / 0.5
+Comment: Information is placed awkwardly across the app (see comment 3, 4)
+
+
+DETAILED COMMENTS
+
+1. Styling
+Why not use pre-built package themes instead of writing your own CSS/HTML? In Shiny, custom styling is a lot harder to get right than a package with built-in themes. A few options would have gotten you a polished look with much less code, such as bslib (bs_theme with a bootswatch theme), shinythemes, shinydashboard, shinyWidgets, thematic and fresh. I did not take marks off for this.
+
+2. "Sleep & Habits" tab: plot notes
+"The shaded band is a 95% confidence interval for the fitted mean response, not a prediction interval for individual students. This is an unadjusted association, not evidence of causation."
+You do not need to say anything about prediction intervals, or that this is an unadjusted association that is not evidence of causation. Label the band as a 95% confidence interval and leave it there.
+
+3. "Sleep & Habits" tab: model interpretation
+For your interpretation of the model, I think you should have only pointed out the relevant variables that have a small p-value, rather than discussing each of them in more detail.
+The ending sentence is also a bit uncanny, "This is exploratory, not causal; p-values do not account for AIC selection." I do not think you mention AIC selection anywhere else except the About page, which naturally someone will read at the end. A reader reaching this tab has no idea what you are referring to.
+
+4. "How to interpret results" section
+I am not too sure about this section.
+"All associations are exploratory and do not establish causation. Small subgroups yield uncertain estimates. The original model was selected using AIC; reported p-values do not adjust for model selection. A non-significant result does not establish that two groups are equal. Sleep quality ratings are ordinal, so numeric summaries and fitted lines should be treated as exploratory."
+- You should have said once that the results all come from an observational study. After that, it is obvious to the reader that none of your results are causal.
+- "Small subgroups yield uncertain estimates" has no further elaboration. Which subgroups, and how small?
+- "A non-significant result does not establish that two groups are equal" is kind of obvious.
+- Even though the sleep quality ratings are ordinal, the numeric summaries and fitted lines can still be useful. They do not need to be treated as just "exploratory".
